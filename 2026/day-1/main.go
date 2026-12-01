@@ -4,13 +4,14 @@ import (
 	"bufio"
 	"fmt"
 	"log"
+	"maps"
 	"os"
+	"slices"
 	"sort"
 	"strconv"
 )
 
 func main() {
-	var id_order []int
 	freq := make(map[int]int)
 	answer := 0
 	answer_part_2 := 0
@@ -30,11 +31,9 @@ func main() {
 		}
 
 		freq[id] = freq[id] + 1
-		if freq[id] == 1 {
-			id_order = append(id_order, id)
-		}
 	}
 
+	id_order := slices.Collect(maps.Keys(freq))
 	sort.Slice(id_order, func(i, j int) bool { return freq[id_order[i]] > freq[id_order[j]] })
 	answer = id_order[0] * id_order[1] * id_order[2]
 
